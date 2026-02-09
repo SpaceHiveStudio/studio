@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root {
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -17,10 +17,151 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
-body {
+/* body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+ body {
+    font-family: 'Manrope', sans-serif;
 }
+.scroll-dot {
+    animation: scroll-move 2s infinite;
+}
+@keyframes scroll-move {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(6px); opacity: 0.5; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* =========================
+   THEME (GLOBAL TOKENS)
+========================= */
+@layer base {
+  :root {
+    /* colors */
+    --primary: #1d56c9;
+    --bg-light: #f6f6f8;
+    --bg-dark: #111621;
+
+    /* font */
+    --font-display: "Manrope", sans-serif;
+
+    /* radius */
+    --radius: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-full: 9999px;
+  }
+
+  /* dark mode */
+  .dark {
+    --bg-light: #111621;
+    --bg-dark: #0b0f17;
+  }
+
+  body {
+    font-family: var(--font-display);
+    background: var(--bg-light);
+  } 
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-xl);
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  transition: 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(20, 184, 75, 0.15);
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+.glass {
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* =========================
+   UTILITIES CUSTOM
+========================= */
+@layer utilities {
+  .bg-primary {
+    background-color: var(--primary);
+  }
+
+  .text-primary {
+    color: var(--primary);
+  }
+
+  .bg-light {
+    background-color: var(--bg-light);
+  }
+
+  .bg-dark {
+    background-color: var(--bg-dark);
+  }
+
+  .rounded-base {
+    border-radius: var(--radius);
+  }
+
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+
+  .rounded-full {
+    border-radius: var(--radius-full);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #e5e7eb 25%,
+    #f3f4f6 37%,
+    #e5e7eb 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    #1f2937 25%,
+    #374151 37%,
+    #1f2937 63%
+  );
+}
+
+@keyframes shimmer {
+  100% {
+    background-position: -400% 0;
+  }
+}
+
+
